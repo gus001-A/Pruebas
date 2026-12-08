@@ -355,7 +355,7 @@
             <div>
                 <div class="masthead__id">REGISTRO · REV. 2026</div>
                 <h1>Catálogo de prototipos</h1>
-                <p>Seis sistemas listos para revisión. Abre cualquiera para navegarlo como lo haría el cliente.</p>
+                <p>Siete sistemas listos para revisión. Abre cualquiera para navegarlo como lo haría el cliente.</p>
             </div>
         </div>
 
@@ -368,7 +368,7 @@
                 </svg>
                 <input id="search" type="text" placeholder="Buscar por nombre o área…" oninput="filterEntries(this.value)">
             </div>
-            <div class="tally" id="tally"><strong>6</strong> sistemas en el registro</div>
+            <div class="tally" id="tally"><strong>7</strong> sistemas en el registro</div>
         </div>
 
         <main class="registry" id="registry">
@@ -508,9 +508,34 @@
                         <div class="entry__top">
                             <span class="entry__name">SIREH</span>
                             <span class="entry__category">RH</span>
-                            <span class="entry__badge">Nuevo</span>
                         </div>
                         <div class="entry__desc">Colaboradores, vacaciones, permisos, contratos y capacitación.</div>
+                    </div>
+                    <div class="entry__go">
+                        Abrir
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <a class="entry" style="--entry-color:#1F6670; --entry-color-soft:#DCEBEC;" data-name="facturacion facturas cfdi cobranza pagos clientes"
+                href="FACTURACION.html" target="_blank" rel="noopener">
+                <div class="entry__rail">
+                    <span class="entry__no">07</span>
+                    <span class="entry__bar"></span>
+                </div>
+                <div class="entry__body">
+                    <div class="entry__main">
+                        <div class="entry__top">
+                            <span class="entry__name">Facturación</span>
+                            <span class="entry__category">Finanzas</span>
+                            <span class="entry__badge">Nuevo</span>
+                        </div>
+                        <div class="entry__desc">Emisión de facturas, notas de crédito, complementos de pago y seguimiento de cobranza.</div>
                     </div>
                     <div class="entry__go">
                         Abrir
@@ -528,17 +553,20 @@
 
         <footer>
             <span>Uso interno</span>
-            <span>Actualizado nov 2026</span>
+            <span>Actualizado dic 2026</span>
         </footer>
     </div>
 
     <script>
+        const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
         function filterEntries(query) {
-            const q = query.trim().toLowerCase();
+            const q = normalize(query.trim());
             const entries = document.querySelectorAll('.entry');
             let visible = 0;
             entries.forEach(entry => {
-                const match = entry.dataset.name.includes(q);
+                const text = normalize(entry.dataset.name + ' ' + entry.textContent);
+                const match = text.includes(q);
                 entry.classList.toggle('hidden', !match);
                 if (match) visible++;
             });
